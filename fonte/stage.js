@@ -92,6 +92,13 @@ export async function criarPalco(canvas, { canoaSrc, pinturaSrc, aoMudar }) {
     rio.getRenderTarget().setSize(Math.round(W * px * .6), Math.round(H * px * .6));
     cam.aspect = W / H; const z = tall ? Math.max(58, 27 / (W / H)) : Math.max(44, 66 / (W / H) ); const vis = 2 * z * Math.tan(14 * Math.PI / 180);
     cam.position.set(0, tall ? 6 : 4.6, z); cam.lookAt(0, tall ? vis * .36 : 7.3, 0); cam.updateProjectionMatrix(); cam.userData.meia = vis * cam.aspect / 2; cam.userData.teto = vis * (.86 - (TXT + (W > 500 ? 40 : 0)) / H);
+    // em telas baixas a canoa ficaria sobre o botão da abertura: ela passa para a direita dele
+    const b = document.querySelector('.hero .bt'), u = 2 * (z - 9) * Math.tan(14 * Math.PI / 180) / H; cam.userData.barco = null;
+    if (b && !tall) {
+      const q = b.getBoundingClientRect(), bw = cam.userData.meia * .56, bh = bw * canoa.height / canoa.width;
+      cam.updateMatrixWorld(); const topo = (1 - new THREE.Vector3(0, bh * .925, 9).project(cam).y) / 2 * H;
+      if (topo < q.bottom - r.top + 10) cam.userData.barco = (q.right - r.left + 18 - W / 2) * u + bw / 2;
+    }
   }
   // sobe do rio, fica, mergulha
   const ciclo = (s, [a, b], pri, ult) => { const e = pri ? 1 : out(seg(s, a - .05, a + .62)), d = ult ? 0 : io(seg(s, b - .42, b + .02)); return { e, d, on: (pri || s > a - .05) && (ult || s < b + .02) }; };
@@ -123,7 +130,7 @@ export async function criarPalco(canvas, { canoaSrc, pinturaSrc, aoMudar }) {
     por(A, c, L * mix(.9, 1, v1), tall ? 0 : mix(6, 0, v1), mix(-1.9, 1, v1), mix(tall ? Math.min(k, (cam.userData.teto + 1.1) / 15) : 1, cabe(15), v1), 0);
     A.rotation.set(mix(.0, .06, v1), mix(mix(1.5, -.42, ie), Math.PI + .5, v1) - v2 * .85 + idle + giro, mix(.05, -.06, v1));
     // canoa: chega com o aparelho e segue viagem rio abaixo
-    const bw = tall ? m * 1.02 : m * .56, bx = tall ? mix(m * 1.9, -m * .37, ie) : mix(m * .5, -m * .46, ie);
+    const bw = tall ? m * 1.02 : m * .56, bx = tall ? mix(m * 1.9, -m * .37, ie) : mix(m * .5, cam.userData.barco ?? -m * .46, ie);
     barco.visible = s < 2.5; barco.scale.set(bw, bw, 1); const bh = bw * canoa.height / canoa.width;
     barco.position.set(bx - io(seg(s, .05, 1.6)) * m * 2.4, bh * .5 - bh * .075 + Math.sin(t * 1.1) * .09, tall ? 5.5 : 9); barco.rotation.z = Math.sin(t * .8) * .014;
     // 18 Pro Max

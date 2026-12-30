@@ -6,7 +6,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 body{font:400 clamp(17px,1.25vw,20px)/1.5 "Host Grotesk",system-ui,sans-serif;color:var(--tinta);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}a{color:inherit}
 h1,h2{font-weight:600;letter-spacing:-.045em;line-height:.96;text-wrap:balance}
-h1{font-size:clamp(46px,6.9vw,124px)}h2{font-size:clamp(40px,5.6vw,100px)}
+h1{font-size:clamp(46px,min(6.9vw,14.5vh),124px)}h2{font-size:clamp(40px,5.6vw,100px)}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .pular{position:fixed;top:-80px;left:16px;z-index:30;background:var(--tinta);color:var(--creme);padding:12px 18px}.pular:focus{top:12px}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--bordo);color:#fff7ee;font-weight:600;font-size:17px;text-decoration:none;transition:transform .25s var(--ease),background-color .25s}
