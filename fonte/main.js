@@ -26,7 +26,12 @@ if (calmo || !gl) estatico(); else {
   const peq = innerWidth < 700;
   criarPalco($('#rio'), { canoaSrc: 'img/canoa.webp', pinturaSrc: 'img/partida.webp' }).then(p => { P = api.palco = p; rolagem(); if (!api.pausa) p.iniciar(); raiz.classList.add('pronto'); }).catch(e => { console.error(e); estatico(); });
 }
-addEventListener('scroll', rolagem, { passive: true }); addEventListener('resize', rolagem); rolagem();
+let yAnt = scrollY;
+addEventListener('scroll', () => {
+  rolagem(); const y = scrollY, baixo = y > palco.offsetTop + palco.offsetHeight - 80;
+  if (!baixo) raiz.dataset.nav = 'livre'; else if (y > yAnt + 3) raiz.dataset.nav = 'fora'; else if (y < yAnt - 3) raiz.dataset.nav = 'solida';
+  yAnt = y;
+}, { passive: true }); addEventListener('resize', rolagem); rolagem();
 
 // cores dos aparelhos
 $$('.cores').forEach(g => g.addEventListener('click', e => {
